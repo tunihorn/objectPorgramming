@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="450.0" prefWidth="780.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.demo1.HelloController">
+
+    <top>
+        <ToolBar BorderPane.alignment="CENTER">
+            <items>
+                <Button mnemonicParsing="false" onAction="#addNew" text="Add New"/>
+                <Button mnemonicParsing="false" onAction="#delete" text="Remove"/>
+                <TextField fx:id="searchField" promptText="Search"/>
+            </items>
+        </ToolBar>
+    </top>
+
+    <center>
+        <TableView fx:id="table" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="55.0" text="ID"/>
+                <TableColumn fx:id="priceColumn" prefWidth="95.0" text="Price"/>
+                <TableColumn fx:id="dateColumn" prefWidth="115.0" text="Date"/>
+                <TableColumn fx:id="shopColumn" prefWidth="130.0" text="Shop"/>
+                <TableColumn fx:id="categoryColumn" prefWidth="145.0" text="Category"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <right>
+        <VBox prefWidth="220.0" spacing="8.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="12.0" left="12.0" right="12.0" top="12.0"/>
+            </padding>
+            <children>
+                <Label text="Price"/>
+                <TextField fx:id="priceField"/>
+
+                <Label text="Date"/>
+                <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308"/>
+
+                <Label text="Shop"/>
+                <ComboBox fx:id="shopCombo" maxWidth="1.7976931348623157E308"/>
+
+                <Label text="Category"/>
+                <ComboBox fx:id="categoryCombo" maxWidth="1.7976931348623157E308"/>
+
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#save" text="Save">
+                    <VBox.margin>
+                        <Insets top="10.0"/>
+                    </VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+    </right>
+
+    <bottom>
+        <Label fx:id="statusLabel" text="Pripravené" BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets bottom="4.0" left="8.0" right="8.0" top="4.0"/>
+            </padding>
+        </Label>
+    </bottom>
+
+</BorderPane>
